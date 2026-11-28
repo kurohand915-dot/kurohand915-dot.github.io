@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>年収の壁 2026 かんたん判定｜パート・アルバイトの税と扶養・社会保険</title>
+<meta name="description" content="2026年（令和8年分）の新しい基準で、パート・アルバイトの年収が所得税178万円、配偶者控除・扶養控除、社会保険の扶養（130万円・150万円）などの壁を超えるかを1画面で判定できる無料ツールです。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e1116);--ink:light-dark(#111418,#eef1f5);--sub:light-dark(#555b66,#a9b0bb);--line:light-dark(#d9dde3,#2a313b);--panel:light-dark(#f4f6f9,#161b22);--red:#e6261f;--blue:#0a5cff;--amber:#ffb400;--green:#00a05a}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.6 "Zen Kaku Gothic New","Hiragino Sans","Noto Sans JP",sans-serif;overflow-x:clip;margin:0}
+.band{padding-block:clamp(24px,4vw,56px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+h1{font-size:clamp(30px,4.4vw,48px);line-height:1.1;letter-spacing:-.02em;margin:0 0 8px;font-weight:900}
+.lead{color:var(--sub);margin:0 0 20px;max-width:40em}
+.grid{display:grid;gap:28px}
+@media(min-width:900px){.grid{grid-template-columns:minmax(0,5fr) minmax(0,7fr)}}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px}
+label.f{display:block;font-weight:700;margin-bottom:6px}
+.inc{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+.inc input{font:inherit;font-size:28px;font-weight:900;width:6.5em;padding:6px 10px;border:2px solid var(--ink);border-radius:8px;background:var(--bg);color:var(--ink)}
+input[type=range]{width:100%;margin:14px 0 4px;accent-color:var(--red);height:32px}
+.seg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:6px 0 14px}
+.seg button{font:inherit;font-size:15px;padding:10px 6px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);cursor:pointer;min-height:44px}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink);font-weight:700}
+.chk{display:flex;gap:10px;align-items:flex-start;margin:10px 0;cursor:pointer}
+.chk input{width:20px;height:20px;margin-top:3px;flex:none}
+.chk small{display:block;color:var(--sub);font-size:13px}
+.fig{position:relative;min-height:460px}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+svg text{paint-order:stroke;stroke:var(--bg);stroke-width:4px;font-family:inherit}
+.res{display:grid;gap:10px;margin-top:8px}
+.row{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;align-items:center;border-top:1px solid var(--line);padding:12px 0}
+.dot{width:16px;height:16px;border-radius:50%;border:4px solid var(--c);background:var(--bg)}
+.row b{display:block}
+.row span.n{color:var(--sub);font-size:14px}
+.tag{font-weight:900;white-space:nowrap;padding:4px 10px;border-radius:999px;font-size:14px}
+.ok{background:color-mix(in srgb,var(--green) 18%,transparent);color:light-dark(#006b3c,#5fe0a0)}
+.ng{background:color-mix(in srgb,var(--red) 16%,transparent);color:light-dark(#b01510,#ff8a85)}
+.sum{font-size:18px;font-weight:700;margin:4px 0 0}
+h2{font-size:22px;margin:0 0 10px}
+.notes{color:var(--sub);font-size:14px}
+.notes li{margin:4px 0}
+a{color:var(--blue)}
+footer{border-top:1px solid var(--line);color:var(--sub);font-size:13px}
+@media(max-width:600px){.fig{min-height:420px}.inc input{font-size:24px}}
+</style>
+</head>
+<body>
+
+<div class="band"><div class="wrap">
+  <h1>年収の壁 2026 かんたん判定</h1>
+  <p class="lead">2026年（令和8年分）の新しい基準で、パート・アルバイトの年収がどの「壁」を超えるかを1画面で確かめられます。給与収入だけの人向けの目安です。</p>
+  <div class="grid">
+    <div>
+      <div class="panel">
+        <label class="f" for="inc">2026年の給与収入（見込み）</label>
+        <div class="inc"><input id="inc" type="number" inputmode="numeric" min="0" max="300" step="1" value="140"><span>万円</span></div>
+        <input id="rng" type="range" min="50" max="250" step="1" value="140" aria-label="年収のスライダー">
+        <label class="f" style="margin-top:8px">扶養の状況</label>
+        <div class="seg" id="seg">
+          <button type="button" data-v="spouse" aria-pressed="true">配偶者の扶養</button>
+          <button type="button" data-v="parent" aria-pressed="false">親の扶養</button>
+          <button type="button" data-v="none" aria-pressed="false">扶養なし</button>
+        </div>
+        <label class="chk"><input type="checkbox" id="age"><span>12月31日時点で19歳以上23歳未満<small>社会保険の扶養と、親の税の控除の基準が変わります</small></span></label>
+        <label class="chk"><input type="checkbox" id="si"><span>勤務先で週20時間以上働き、勤務先の従業員が51人以上<small>2か月を超えて働く見込みがあり、学生でない場合</small></span></label>
+      </div>
+      <p class="sum" id="sum"></p>
+    </div>
+    <div>
+      <div class="fig" id="fig"><svg id="svg" role="img" aria-label="年収と各種の壁の位置"></svg></div>
+    </div>
+  </div>
+</div></div>
+
+<div class="band" style="padding-top:0"><div class="wrap">
+  <h2>判定結果</h2>
+  <div class="res" id="res"></div>
+</div></div>
+
+<div class="band" style="padding-top:0"><div class="wrap grid">
+  <div>
+    <h2>この判定の前提</h2>
+    <ul class="notes">
+      <li>収入は給与だけで、ほかの所得がない場合の目安です。結果は「目安」で、最終的な判断は勤務先・保険者・税務署にご確認ください。</li>
+      <li>給与所得は「給与収入 − 74万円」で計算しています（令和8年分、給与収入219万1千円未満の範囲）。</li>
+      <li>税の壁は「以下」、社会保険の扶養の壁は「未満」です。1万円の差でも結果が変わることがあります。</li>
+      <li>住民税は自治体ごとに非課税の基準が違うため、この判定には入れていません。</li>
+      <li>配偶者特別控除は、配偶者の年収が上がるにつれて控除額が段階的に減ります。ここでは対象になるかどうかだけを表示します。</li>
+      <li>207万円・197万円は、国税庁が示す所得の上限に74万円を足して求めた値です。</li>
+    </ul>
+  </div>
+  <div>
+    <h2>出典</h2>
+    <ul class="notes">
+      <li><a href="https://www.nta.go.jp/publication/pamph/gensen/nencho2026/pdf/301.pdf">国税庁「令和8年分 年末調整のしかた」関係資料</a>（基礎控除、配偶者・扶養親族の所得要件）</li>
+      <li><a href="https://www.mof.go.jp/public_relations/finance/202604/202604c.html">財務省「ファイナンス」2026年4月号</a>（所得税の負担が始まる水準178万円）</li>
+      <li><a href="https://www.mof.go.jp/tax_policy/tax_reform/outline/fy2026/08taikou_gaiyou.htm">財務省「令和8年度税制改正の大綱の概要」</a></li>
+      <li><a href="https://www.nenkin.go.jp/denshibenri/denshishinsei/oshirase/zenpan/20261001.html">日本年金機構（令和8年10月以降、賃金要件 月額8.8万円以上を撤廃）</a></li>
+      <li><a href="https://www.mhlw.go.jp/stf/newpage_76324.html">厚生労働省（令和8年10月の制度改正）</a></li>
+    </ul>
+  </div>
+</div></div>
+
+<footer class="band"><div class="wrap">2026年11月27日時点の公的資料をもとに作成。制度は変わることがあります。<br><a href="about.html#operator">運営者情報</a> ・ <a href="about.html#privacy">プライバシーポリシー</a> ・ <a href="about.html#disclaimer">免責事項</a></div></footer>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const st={inc:140,mode:'spouse',age:false,si:false};
+const C={red:'#e6261f',blue:'#0a5cff',amber:'#ffb400',green:'#00a05a'};
+function walls(){
+  const w=[];
+  const shaku=st.age?150:130;
+  if(st.mode!=='none'){
+    w.push({k:'si',v:shaku,op:'lt',c:C.blue,t:`社会保険の扶養（${shaku}万円未満）`,
+      d:st.si?'勤務先の社会保険に加入する条件にあたるため、扶養からは外れます。':`見込みの年収が${shaku}万円以上になると、扶養から外れて自分で国民年金・国民健康保険などに入ることになります。`,force:st.si?'ng':null});
+  }
+  if(st.si) w.push({k:'w',v:null,c:C.blue,t:'勤務先の社会保険に加入',d:'2026年10月以降、月額8.8万円以上という賃金の条件はなくなりました。年収にかかわらず加入の対象です（いわゆる106万円の壁はなくなりました）。',force:'ng',label:'加入対象'});
+  w.push({k:'tax',v:178,op:'le',c:C.red,t:'自分の所得税（178万円以下）',d:'給与収入178万円以下なら、令和8年分の所得税はかかりません。'});
+  if(st.mode==='spouse'){
+    w.push({k:'sp1',v:136,op:'le',c:C.amber,t:'配偶者控除（136万円以下）',d:'あなたの年収が136万円以下なら、配偶者は配偶者控除を受けられます。'});
+    w.push({k:'sp2',v:207,op:'le',c:C.amber,t:'配偶者特別控除（207万円以下）',d:'136万円を超えても207万円以下なら、配偶者は配偶者特別控除を受けられます（金額は段階的に減ります）。配偶者本人の所得が1,000万円以下であることが条件です。'});
+  }
+  if(st.mode==='parent'){
+    if(st.age){
+      w.push({k:'p1',v:136,op:'le',c:C.green,t:'親の特定扶養控除（136万円以下）',d:'あなたの年収が136万円以下なら、親は特定扶養控除を受けられます。'});
+      w.push({k:'p2',v:197,op:'le',c:C.green,t:'親の特定親族特別控除（197万円以下）',d:'136万円を超えても197万円以下なら、親は特定親族特別控除を受けられます（金額は段階的に減ります）。'});
+    }else{
+      w.push({k:'p1',v:136,op:'le',c:C.green,t:'親の扶養控除（136万円以下）',d:'あなたの年収が136万円以下なら、親は扶養控除を受けられます。'});
+    }
+  }
+  return w;
+}
+function pass(x){if(x.force)return x.force==='ok';return x.op==='lt'?st.inc<x.v:st.inc<=x.v}
+function render(){
+  const w=walls();
+  $('res').innerHTML=w.map(x=>{const p=pass(x);return `<div class="row" style="--c:${x.c}"><span class="dot"></span><div><b>${x.t}</b><span class="n">${x.d}</span></div><span class="tag ${p?'ok':'ng'}">${x.label||(p?'セーフ':'超えています')}</span></div>`}).join('');
+  const over=w.filter(x=>x.v&&!pass(x)).length, all=w.filter(x=>x.v).length;
+  const sh=st.inc<219.1?`給与所得は${Math.max(0,st.inc-74)}万円。`:'';
+  $('sum').textContent=`年収${st.inc}万円：${all}つの壁のうち${over}つを超えています。${sh}`;
+  draw(w);
+}
+const s=$('svg'),fig=$('fig');
+function draw(w){
+  const W=fig.clientWidth,H=fig.clientHeight;if(!W)return;
+  const lo=100,hi=230,top=30,bot=H-40,x0=W<520?70:90;
+  const y=v=>top+(Math.min(hi,Math.max(lo,v))-lo)/(hi-lo)*(bot-top);
+  let g=`<line x1="${x0}" y1="${top}" x2="${x0}" y2="${bot}" stroke="var(--ink)" stroke-width="10" stroke-linecap="round"/>`;
+  for(let v=100;v<=230;v+=10){g+=`<text x="${x0-18}" y="${y(v)+5}" text-anchor="end" font-size="13" fill="var(--sub)">${v}</text>`}
+  g+=`<text x="${x0-18}" y="${top-12}" text-anchor="end" font-size="13" fill="var(--sub)">万円</text>`;
+  const pts=w.filter(x=>x.v).sort((a,b)=>a.v-b.v);let last=-99;
+  pts.forEach(x=>{const yy=y(x.v);let ly=Math.max(yy,last+22);last=ly;const p=pass(x);
+    g+=`<circle cx="${x0}" cy="${yy}" r="11" fill="var(--bg)" stroke="${x.c}" stroke-width="6"/>`;
+    g+=`<path d="M${x0+14} ${yy} L${x0+30} ${ly}" stroke="var(--line)" fill="none"/>`;
+    g+=`<text x="${x0+36}" y="${ly+5}" font-size="14" font-weight="700" fill="var(--ink)" ${p?'':'opacity=".5"'}>${x.v}万 ${x.t.replace(/（.*）/,'')}</text>`});
+  const yy=y(st.inc),lbl=st.inc>hi?`あなた ${st.inc}万（図の範囲外）`:st.inc<lo?`あなた ${st.inc}万（図の範囲外）`:`あなた ${st.inc}万`;
+  g=`<line x1="${x0-40}" y1="${yy}" x2="${W-8}" y2="${yy}" stroke="${C.red}" stroke-width="3" stroke-dasharray="6 5"/>`+g;
+  g+=`<text x="${W-8}" y="${yy-8}" text-anchor="end" font-size="15" font-weight="900" fill="${C.red}">${lbl}</text>`;
+  s.innerHTML=g;
+}
+const ro=new ResizeObserver(()=>draw(walls()));ro.observe(fig);
+function setInc(v){v=Math.max(0,Math.min(300,Math.round(+v||0)));st.inc=v;$('inc').value=v;$('rng').value=Math.min(250,Math.max(50,v));render()}
+$('inc').addEventListener('input',e=>{const v=+e.target.value;if(e.target.value!==''){st.inc=Math.max(0,Math.min(300,Math.round(v)));$('rng').value=Math.min(250,Math.max(50,st.inc));render()}});
+$('inc').addEventListener('change',e=>setInc(e.target.value));
+$('rng').addEventListener('input',e=>setInc(e.target.value));
+$('seg').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;st.mode=b.dataset.v;[...$('seg').children].forEach(x=>x.setAttribute('aria-pressed',x===b));render()});
+$('age').addEventListener('change',e=>{st.age=e.target.checked;render()});
+$('si').addEventListener('change',e=>{st.si=e.target.checked;render()});
+render();
+}
+</script>
+</body>
+</html>
