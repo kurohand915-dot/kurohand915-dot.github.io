@@ -65,7 +65,7 @@ footer{border-top:1px solid var(--line);color:var(--sub);font-size:13px}
           <button type="button" data-v="parent" aria-pressed="false">親の扶養</button>
           <button type="button" data-v="none" aria-pressed="false">扶養なし</button>
         </div>
-        <label class="chk"><input type="checkbox" id="age"><span>12月31日時点で19歳以上23歳未満<small>社会保険の扶養と、親の税の控除の基準が変わります</small></span></label>
+        <label class="chk"><input type="checkbox" id="age"><span>12月31日時点で19歳以上23歳未満<small>親の扶養のとき、社会保険の扶養と親の税の控除の基準が変わります（配偶者の扶養には関係しません）</small></span></label>
         <label class="chk"><input type="checkbox" id="si"><span>勤務先で週20時間以上働き、勤務先の従業員が51人以上<small>2か月を超えて働く見込みがあり、学生でない場合</small></span></label>
       </div>
       <p class="sum" id="sum"></p>
@@ -101,6 +101,7 @@ footer{border-top:1px solid var(--line);color:var(--sub);font-size:13px}
       <li><a href="https://www.mof.go.jp/tax_policy/tax_reform/outline/fy2026/08taikou_gaiyou.htm">財務省「令和8年度税制改正の大綱の概要」</a></li>
       <li><a href="https://www.nenkin.go.jp/denshibenri/denshishinsei/oshirase/zenpan/20261001.html">日本年金機構（令和8年10月以降、賃金要件 月額8.8万円以上を撤廃）</a></li>
       <li><a href="https://www.mhlw.go.jp/stf/newpage_76324.html">厚生労働省（令和8年10月の制度改正）</a></li>
+      <li><a href="https://www.nenkin.go.jp/oshirase/taisetu/2025/202508/0819.html">日本年金機構（19歳以上23歳未満の被扶養者の年間収入要件 150万円未満、配偶者を除く）</a></li>
     </ul>
   </div>
 </div></div>
@@ -114,7 +115,7 @@ const st={inc:140,mode:'spouse',age:false,si:false};
 const C={red:'#e6261f',blue:'#0a5cff',amber:'#ffb400',green:'#00a05a'};
 function walls(){
   const w=[];
-  const shaku=st.age?150:130;
+  const shaku=(st.age&&st.mode==='parent')?150:130;
   if(st.mode!=='none'){
     w.push({k:'si',v:shaku,op:'lt',c:C.blue,t:`社会保険の扶養（${shaku}万円未満）`,
       d:st.si?'勤務先の社会保険に加入する条件にあたるため、扶養からは外れます。':`見込みの年収が${shaku}万円以上になると、扶養から外れて自分で国民年金・国民健康保険などに入ることになります。`,force:st.si?'ng':null});
